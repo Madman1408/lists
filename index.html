@@ -6,7 +6,7 @@
     <title>Для Чатика</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600;700&family=Comfortaa:wght@400;700;900&family=Nunito:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/themes/themes.css?v=3">
+    <link rel="stylesheet" href="/themes/themes.css?v=4">
     <script src="/themes/theme-loader.js"></script>
     <style>
         
@@ -583,22 +583,25 @@
         transform: translate(-2px, -3px) scale(1.025) !important;
         box-shadow: 10px 11px 0 #2B1A12, 0 20px 36px rgba(43, 26, 18, 0.28) !important;
     }
+    html[data-theme="cherteya_new"] .portal-card {
+        width: clamp(380px, 31vw, 480px) !important;
+    }
     html[data-theme="cherteya_new"] .portal-card .card-img-wrapper {
-        height: clamp(160px, 25vh, 240px) !important;
+        height: clamp(230px, 35vh, 335px) !important;
         background: #2B1A12 !important;
         padding: 0 !important;
         overflow: hidden !important;
         isolation: isolate;
     }
     html[data-theme="cherteya_new"] .portal-card .card-img {
-        top: -2px !important; left: -2px !important;
-        width: calc(100% + 4px) !important; height: calc(100% + 4px) !important;
+        top: -1px !important; left: -1px !important;
+        width: calc(100% + 2px) !important; height: calc(100% + 2px) !important;
         border-radius: 0 !important; object-fit: cover !important;
-        transform: scale(1.03) !important;
+        transform: scale(1) !important;
         transition: transform 0.22s ease !important;
     }
     html[data-theme="cherteya_new"] .portal-card:hover .card-img {
-        transform: scale(1.07) !important;
+        transform: scale(1.05) !important;
     }
     html[data-theme="cherteya_new"] .portal-card .card-info > div {
         display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%;
