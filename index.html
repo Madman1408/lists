@@ -6,7 +6,7 @@
     <title>Для Чатика</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600;700&family=Comfortaa:wght@400;700;900&family=Nunito:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/themes/themes.css?v=5">
+    <link rel="stylesheet" href="/themes/themes.css?v=6">
     <script src="/themes/theme-loader.js"></script>
     <style>
         
@@ -522,5 +522,33 @@
             }
         });
     </script>
+	
+	<div id="cnMidDoodles" aria-hidden="true"></div>
+    <script>
+        (function () {
+            const host = document.getElementById('cnMidDoodles');
+            if (!host) return;
+            const ICONS = [
+                `<svg viewBox="0 0 64 64" fill="none"><path d="M32 6l7 17 18 2-13.5 12 3.5 18L32 46l-15 9 3.5-18L7 25l18-2z" fill="#FEF08A" stroke="#2B1A12" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+                `<svg viewBox="0 0 64 64" fill="none"><path d="M32 8l5 17 17 5-17 5-5 17-5-17-17-5 17-5z" fill="#FFFDF8" stroke="#2B1A12" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+                `<svg viewBox="0 0 64 64" fill="none"><path d="M32 6l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#34D899" stroke="#2B1A12" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+                `<svg viewBox="0 0 64 64" fill="none"><path d="M32 52S10 38 10 23c0-8 6-13 13-13 4.5 0 7.5 2.5 9 5.5 1.5-3 4.5-5.5 9-5.5 7 0 13 5 13 13 0 15-22 29-22 29z" fill="#FF8FA3" stroke="#2B1A12" stroke-width="3.4" stroke-linejoin="round"/></svg>`
+            ];
+            const SLOTS = [
+                { left: '15.5%', top: '16%', sz: '48px', rot: '-12deg', dur: '6.4s', del: '0s' },
+                { left: '18.5%', top: '42%', sz: '46px', rot: '10deg',  dur: '5.8s', del: '0.7s' },
+                { left: '15%',   top: '67%', sz: '50px', rot: '-9deg',  dur: '6.9s', del: '1.2s' },
+                { left: '21.5%', top: '86%', sz: '42px', rot: '13deg',  dur: '5.4s', del: '0.4s' },
+                { left: '80.5%', top: '16%', sz: '46px', rot: '11deg',  dur: '6.1s', del: '0.5s' },
+                { left: '78%',   top: '41%', sz: '50px', rot: '-10deg', dur: '6.7s', del: '1.0s' },
+                { left: '81.5%', top: '63%', sz: '46px', rot: '9deg',   dur: '5.6s', del: '0.2s' },
+                { left: '73.5%', top: '86%', sz: '42px', rot: '-13deg', dur: '6.2s', del: '1.4s' }
+            ];
+            host.innerHTML = SLOTS.map((sl, i) =>
+                `<div class="cn-mid-item" style="left:${sl.left};top:${sl.top};--sz:${sl.sz};--rot:${sl.rot};--dur:${sl.dur};--del:${sl.del};">${ICONS[i % ICONS.length]}</div>`
+            ).join('');
+        })();
+    </script>
+	
 </body>
 </html>
