@@ -631,11 +631,17 @@
     html[data-theme="cherteya_new"] body.hide-hicons .portal-header h1::before,
     html[data-theme="cherteya_new"] body.hide-hicons .portal-header h1::after { display: none !important; }
 
-    /* Слой элементов текстуры фонов #14 и #21 (строго ПОД основными стикерами) */
+    /* Жёсткий порядок слоёв: фон (0) < основные стикеры (1) < средние стикеры (2) < карточки (5) */
     #cnBgPatternLayer {
-        display: none; position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+        display: none; position: fixed; inset: 0; pointer-events: none; z-index: 0 !important; overflow: hidden;
     }
     html[data-theme="cherteya_new"] #cnBgPatternLayer { display: block; }
+    html[data-theme="cherteya_new"] #theme-ambient-layer { z-index: 1 !important; }
+    html[data-theme="cherteya_new"] #cnMidDoodles { z-index: 2 !important; }
+    html[data-theme="cherteya_new"] .portal-header,
+    html[data-theme="cherteya_new"] .cards-wrapper,
+    html[data-theme="cherteya_new"] .social-wrapper,
+    html[data-theme="cherteya_new"] .help-btn { z-index: 5 !important; }
 
     .cnbg-el {
         position: absolute; width: var(--sz, 22px); height: var(--sz, 22px);
@@ -785,8 +791,9 @@
             </div>
             <div class="st-card-inner">
                 <div class="st-row" style="margin-bottom:6px;">
-                    <button type="button" class="st-btn txt" onclick="presetElements(14,'orig')">Классика</button>
-                    <button type="button" class="st-btn txt" onclick="presetElements(14,'arcade')">Игровые</button>
+                    <button type="button" class="st-btn txt" onclick="presetElements(14,'sketch')">✏️ Скетч</button>
+                    <button type="button" class="st-btn txt" onclick="presetElements(14,'pixel')">🕹️ Пиксели</button>
+                    <button type="button" class="st-btn txt" onclick="presetElements(14,'mix')">✨ Микс</button>
                     <button type="button" class="st-btn txt" onclick="presetElements(14,'all')">Все 20</button>
                     <button type="button" class="st-btn txt" onclick="presetElements(14,'none')">Сброс</button>
                 </div>
@@ -991,27 +998,33 @@
     // =========================================================================
     // 20 ПЛОСКИХ ЭЛЕМЕНТОВ ФОНА #14 (БЕЗ ОБВОДОК)
     // =========================================================================
+    // =========================================================================
+    // 20 ЭЛЕМЕНТОВ ФОНА #14: 1–10 УЮТНЫЕ СКЕТЧ-ДУДЛЫ + 11–20 ПИКСЕЛЬ-АРКАДА
+    // =========================================================================
     const ELS_14 = [
-        { id: 1,  name: 'Плюсик',    sz: 24, svg: `<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M4 1h4v3h3v4H8v3H4V8H1V4h3z" fill="#FEF08A"/></svg>` },
-        { id: 2,  name: 'Квадрат',   sz: 14, svg: `<svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="1" y="1" width="8" height="8" fill="#34D899"/></svg>` },
-        { id: 3,  name: 'Пиксель',   sz: 10, svg: `<svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="2" y="2" width="6" height="6" fill="#A7F3D0"/></svg>` },
-        { id: 4,  name: 'Сердечко',  sz: 22, svg: `<svg viewBox="0 0 14 12" shape-rendering="crispEdges"><path d="M2 1h3v2h4V1h3v2h1v4h-2v2H9v2H5V9H3V7H1V3h1z" fill="#FF8FA3"/></svg>` },
-        { id: 5,  name: 'Ромбик',    sz: 20, svg: `<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M5 1h2v2h2v2h2v2H9v2H7v2H5V9H3V7H1V5h2V3h2z" fill="#A7F3D0"/></svg>` },
-        { id: 6,  name: 'Звезда',    sz: 24, svg: `<svg viewBox="0 0 14 14" shape-rendering="crispEdges"><path d="M6 1h2v4h1v1h4v2H9v1H8v4H6V9H5V8H1V6h4V5h1z" fill="#FEF08A"/></svg>` },
-        { id: 7,  name: 'Крестик X', sz: 18, svg: `<svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path d="M1 1h2v2h2V1h2v2H5v2h2v2H5V5H3v2H1V5h2V3H1z" fill="#86EFAC"/></svg>` },
-        { id: 8,  name: 'Рамка',     sz: 18, svg: `<svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path d="M1 1h8v8H1zm2 2v4h4V3z" fill="#A7F3D0"/></svg>` },
-        { id: 9,  name: 'Тетрис T',  sz: 24, svg: `<svg viewBox="0 0 12 8" shape-rendering="crispEdges"><path d="M0 0h12v4H8v4H4V4H0z" fill="#34D899"/></svg>` },
-        { id: 10, name: 'Тетрис L',  sz: 22, svg: `<svg viewBox="0 0 10 12" shape-rendering="crispEdges"><path d="M1 0h4v8h4v4H1z" fill="#FEF08A"/></svg>` },
-        { id: 11, name: 'Тетрис Z',  sz: 24, svg: `<svg viewBox="0 0 12 8" shape-rendering="crispEdges"><path d="M0 0h8v4h4v4H4V4H0z" fill="#FF8FA3"/></svg>` },
-        { id: 12, name: 'Стрелка',   sz: 20, svg: `<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M5 1h2v2h2v2h2v2H8v4H4V7H1V5h2V3h2z" fill="#6EE7B7"/></svg>` },
-        { id: 13, name: 'Призрак',   sz: 24, svg: `<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M3 1h6v2h2v8H9V9H7v2H5V9H3v2H1V3h2zm1 3v2h2V4zm4 0v2h2V4z" fill="#6EE7B7"/></svg>` },
-        { id: 14, name: 'Инвейдер',  sz: 26, svg: `<svg viewBox="0 0 14 10" shape-rendering="crispEdges"><path d="M3 0h2v2H3zm6 0h2v2H9zM2 2h10v2h2v4h-2V6h-2v2H4V6H2v2H0V4h2zm2 2v2h2V4zm4 0v2h2V4zM3 8h2v2H3zm6 0h2v2H9z" fill="#A7F3D0"/></svg>` },
-        { id: 15, name: 'Монетка',   sz: 20, svg: `<svg viewBox="0 0 10 12" shape-rendering="crispEdges"><path d="M2 0h6v2h2v8H8v2H2v-2H0V2h2zm2 3v6h2V3z" fill="#FEF08A"/></svg>` },
-        { id: 16, name: 'Корона',    sz: 24, svg: `<svg viewBox="0 0 14 10" shape-rendering="crispEdges"><path d="M1 2h2v2h2V2h4v2h2V2h2v8H1z" fill="#FEF08A"/></svg>` },
-        { id: 17, name: 'Молния',    sz: 22, svg: `<svg viewBox="0 0 10 14" shape-rendering="crispEdges"><path d="M5 0h4L6 5h4L3 14l2-6H1z" fill="#FEF08A"/></svg>` },
-        { id: 18, name: 'Кристалл',  sz: 20, svg: `<svg viewBox="0 0 12 14" shape-rendering="crispEdges"><path d="M4 1h4v2h2v3h1v2h-1v2H8v2H6v1H4v-1H2v-2H1V8h1V6h2V3z" fill="#7DD3FC"/></svg>` },
-        { id: 19, name: 'Нота',      sz: 22, svg: `<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M4 1h7v2H6v6H4v2H1V8h3zm5 2h2v5H9v2H6V7h3z" fill="#7DD3FC"/></svg>` },
-        { id: 20, name: 'Уголок',    sz: 18, svg: `<svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path d="M1 1h8v2H3v6H1z" fill="#34D899"/></svg>` }
+        // --- 1–10: Фирменный скетч-стиль cherteya_new (тонкий контур / мягкий силуэт) ---
+        { id: 1,  name: 'Волна-рожки', sz: 34, svg: `<svg viewBox="0 0 36 20" fill="none"><path d="M2 7Q10 1 18 7T34 7M2 14Q10 8 18 14T34 14" stroke="#6EE7B7" stroke-width="2.4" stroke-linecap="round"/></svg>` },
+        { id: 2,  name: 'Облачко чата', sz: 32, svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M5 10c0-4 4-5 11-5s11 1 11 5v9c0 4-4 5-11 5h-4l-5 5 1.5-5C6 23.5 5 21.5 5 19z" stroke="#FAF3E4" stroke-width="2" stroke-linejoin="round"/><circle cx="11.5" cy="14.5" r="1.4" fill="#FEF08A"/><circle cx="16" cy="14.5" r="1.4" fill="#FEF08A"/><circle cx="20.5" cy="14.5" r="1.4" fill="#FEF08A"/></svg>` },
+        { id: 3,  name: 'Cherteya ♥',   sz: 30, svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 26S6 19.5 6 12.8C6 9.4 8.6 7 11.7 7c2 0 3.4 1.1 4.3 2.5.9-1.4 2.3-2.5 4.3-2.5 3.1 0 5.7 2.4 5.7 5.8C26 19.5 16 26 16 26z" fill="#FF8FA3"/><path d="M8.5 8.5L5.5 3.5l6 2.8M23.5 8.5l3-5-6 2.8" fill="#FF8FA3"/></svg>` },
+        { id: 4,  name: 'Геймпад',      sz: 36, svg: `<svg viewBox="0 0 36 24" fill="none"><rect x="2" y="3" width="32" height="18" rx="9" stroke="#A7F3D0" stroke-width="2.1"/><path d="M11 8.5v7M7.5 12h7" stroke="#A7F3D0" stroke-width="2.1" stroke-linecap="round"/><circle cx="24" cy="10.5" r="1.6" fill="#FF8FA3"/><circle cx="27.5" cy="13.5" r="1.6" fill="#FEF08A"/></svg>` },
+        { id: 5,  name: 'Хлопушка',     sz: 32, svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="12" width="24" height="15" rx="3" stroke="#FEF08A" stroke-width="2"/><path d="M4 12l24-5-1.2-4-24 5z" stroke="#FEF08A" stroke-width="1.9" stroke-linejoin="round"/><path d="M13 17l7 2.8-7 2.8z" fill="#6EE7B7"/></svg>` },
+        { id: 6,  name: 'Кружка чая',   sz: 32, svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M6 13h16v9a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" stroke="#FAF3E4" stroke-width="2" stroke-linejoin="round"/><path d="M22 15.5h3.5a3 3 0 0 1 0 6H22" stroke="#FAF3E4" stroke-width="2"/><path d="M11 9.5q1.8-3 0-5.5M17 9.5q1.8-3 0-5.5" stroke="#FEF08A" stroke-width="1.8" stroke-linecap="round"/></svg>` },
+        { id: 7,  name: 'Наушники',     sz: 32, svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M6 18a10 10 0 0 1 20 0" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="17" width="5" height="9" rx="2.5" fill="#34D899"/><rect x="23" y="17" width="5" height="9" rx="2.5" fill="#34D899"/></svg>` },
+        { id: 8,  name: 'Лист мяты',    sz: 30, svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M6 26C4 14 13 5 26 6c1 13-8 21-20 20z" stroke="#6EE7B7" stroke-width="2" stroke-linejoin="round"/><path d="M6 26L19 13M12 20l-2-5M16 16l5 1.5" stroke="#6EE7B7" stroke-width="1.7" stroke-linecap="round"/></svg>` },
+        { id: 9,  name: 'Лапка',        sz: 28, svg: `<svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="21" rx="7" ry="5.5" fill="#FECDD3"/><circle cx="7.5" cy="14" r="2.8" fill="#FECDD3"/><circle cx="12.5" cy="9" r="2.8" fill="#FECDD3"/><circle cx="19.5" cy="9" r="2.8" fill="#FECDD3"/><circle cx="24.5" cy="14" r="2.8" fill="#FECDD3"/></svg>` },
+        { id: 10, name: 'Скетч-искра',  sz: 28, svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 3l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" stroke="#FEF08A" stroke-width="2" stroke-linejoin="round"/></svg>` },
+
+        // --- 11–20: Классические пиксельные / геометрические акценты ---
+        { id: 11, name: 'Плюсик',       sz: 24, noRot: true, svg: `<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M4 1h4v3h3v4H8v3H4V8H1V4h3z" fill="#FEF08A"/></svg>` },
+        { id: 12, name: 'Квадрат',      sz: 14, noRot: true, svg: `<svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="1" y="1" width="8" height="8" fill="#34D899"/></svg>` },
+        { id: 13, name: 'Рамка',        sz: 18, noRot: true, svg: `<svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path d="M1 1h8v8H1zm2 2v4h4V3z" fill="#A7F3D0"/></svg>` },
+        { id: 14, name: 'Пикс.сердце',  sz: 22, noRot: true, svg: `<svg viewBox="0 0 14 12" shape-rendering="crispEdges"><path d="M2 1h3v2h4V1h3v2h1v4h-2v2H9v2H5V9H3V7H1V3h1z" fill="#FF8FA3"/></svg>` },
+        { id: 15, name: 'Пикс.звезда',  sz: 24, noRot: true, svg: `<svg viewBox="0 0 14 14" shape-rendering="crispEdges"><path d="M6 1h2v4h1v1h4v2H9v1H8v4H6V9H5V8H1V6h4V5h1z" fill="#FEF08A"/></svg>` },
+        { id: 16, name: 'Ромбик',       sz: 20, noRot: true, svg: `<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M5 1h2v2h2v2h2v2H9v2H7v2H5V9H3V7H1V5h2V3h2z" fill="#A7F3D0"/></svg>` },
+        { id: 17, name: 'Призрак',      sz: 24, noRot: true, svg: `<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M3 1h6v2h2v8H9V9H7v2H5V9H3v2H1V3h2zm1 3v2h2V4zm4 0v2h2V4z" fill="#6EE7B7"/></svg>` },
+        { id: 18, name: 'Монетка',      sz: 20, noRot: true, svg: `<svg viewBox="0 0 10 12" shape-rendering="crispEdges"><path d="M2 0h6v2h2v8H8v2H2v-2H0V2h2zm2 3v6h2V3z" fill="#FEF08A"/></svg>` },
+        { id: 19, name: 'Нота',         sz: 22, noRot: true, svg: `<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M4 1h7v2H6v6H4v2H1V8h3zm5 2h2v5H9v2H6V7h3z" fill="#7DD3FC"/></svg>` },
+        { id: 20, name: 'Тетрис T',     sz: 24, noRot: true, svg: `<svg viewBox="0 0 12 8" shape-rendering="crispEdges"><path d="M0 0h12v4H8v4H4V4H0z" fill="#34D899"/></svg>` }
     ];
 
     // =========================================================================
@@ -1201,8 +1214,8 @@
             const topPct = (2.0 + v * 94.5).toFixed(2);
             const sz = Math.round(item.sz * (0.82 + r1 * 0.42) * scale);
             const op = Math.min(0.95, baseOp * (0.75 + r2 * 0.5)).toFixed(2);
-            const rot = is14 ? 0 : Math.round((r1 - 0.5) * 28);
-            const drot = is14 ? 0 : Math.round((r2 - 0.5) * 14);
+            const rot = item.noRot ? 0 : Math.round((r1 - 0.5) * 28);
+            const drot = item.noRot ? 0 : Math.round((r2 - 0.5) * 14);
             const dur = (3.8 + r1 * 5.0).toFixed(1);
             const del = (-r2 * 7.5).toFixed(1);
             const dx = Math.round((r1 - 0.5) * (is14 ? 8 : 18));
@@ -1313,8 +1326,9 @@
     window.presetElements = function (num, preset) {
         const cfg = num === 14 ? st.cfg14 : st.cfg21;
         if (num === 14) {
-            if (preset === 'orig') cfg.els = [1, 2, 3, 4];
-            else if (preset === 'arcade') cfg.els = [1, 4, 6, 9, 13, 14, 15, 16];
+            if (preset === 'sketch') cfg.els = [1, 2, 3, 4, 5, 6, 8, 10];
+            else if (preset === 'pixel') cfg.els = [11, 12, 13, 14, 15, 16];
+            else if (preset === 'mix') cfg.els = [1, 2, 3, 4, 5, 10, 11, 12];
             else if (preset === 'all') cfg.els = ELS_14.map(e => e.id);
             else cfg.els = [];
         } else {
